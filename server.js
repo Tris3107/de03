@@ -37,6 +37,7 @@ app.get("/", async (req, res) => {
       .map((u) => `<li>${u.id} - ${String(u.name).replace(/</g, "&lt;")}</li>`)
       .join("");
     res.send(`
+      <p> Xin chào </p>
       <h1>Danh sach User</h1>
       <form method="POST" action="/users">
         <input name="name" placeholder="Nhap ten user" required />
