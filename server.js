@@ -36,7 +36,27 @@ app.get("/", async (req, res) => {
     const list = rows
       .map((u) => `<li>${u.id} - ${String(u.name).replace(/</g, "&lt;")}</li>`)
       .join("");
-    res.send(`<h1>Danh sach User</h1><ul>${list}</ul>`);
+    res.send(`
+      <h1>Danh sach User</h1>
+      <form method="POST" action="/users">
+        <input name="name" placeholder="Nhap ten user" required />
+        <button type="submit">Them</button>
+      </form>
+      <ul>${list}</ul>
+    `);
+  } catch (err) {
+    res.status(500).send("DB Error: " + err.message);
+  }
+});
+
+app.post("/users", async (req, res) => {
+  try {
+    await ensureTable();
+    const name = (req.body.name || "").trim();
+    if (name) {
+      await pool.query('INSERT INTO "user" (name) VALUES ($1)', [name]);
+    }
+    res.redirect("/");
   } catch (err) {
     res.status(500).send("DB Error: " + err.message);
   }
